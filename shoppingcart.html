@@ -4,12 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Details</title>
+    <script>
+      function LoadCategories(){
+      fetch("https://fakestoreapi.com/products/categories")
+      
+        .then(function(response){
+          return response.json();
+        })
+        .then (function(categories){
+       
+       for(var category of categories){
+        var option=document.createElement('option');
+        option.text=category;
+        
+        document.getElementById("lstcategories").appendChild(option)
+       }
+        })
+      }
+      function bodyload(){
+        LoadCategories()
+      }
+
+
+      
+    </script>
 </head>
 <body onload="bodyload()">
     <div class="container-fluid">
       <div class="row">
         <div class="col-2">
-             <select id="lstcategories">
+             <select id="lstcategories" class="p-2 m-2">
 
              </select>
         </div>
