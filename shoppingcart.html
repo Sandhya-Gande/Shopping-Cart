@@ -15,22 +15,27 @@
           return response.json();
         })
         .then (function(categories){
-       
+       categories.unshift('All')
        for(var category of categories){
+        
         var option=document.createElement('option');
+        
         option.text=category.toUpperCase();
         option.value=category
         
         document.getElementById("lstcategories").appendChild(option)
+         
        }
+      
         })
       }
-      function LoadProducts(){
-        fetch('https://fakestoreapi.com/products')
+      function LoadProducts(url){
+        fetch(url)
         .then(function(response){
           return response.json()
         })
         .then(function(products){
+          document.getElementById('lstproducts').innerHTML=''
           for(var product of products){
             var div=document.createElement('div')
             div.className='card p-2 m-2'
@@ -60,9 +65,19 @@
 
 
       }
+      function changedCategories(){
+         var changedName=document.getElementById('lstcategories').value;
+        if(changedName=='All'){
+           LoadProducts('https://fakestoreapi.com/products')
+
+        }else{
+                     LoadProducts(`https://fakestoreapi.com/products/category/${changedName}`)
+
+        }
+      }
       function bodyload(){
         LoadCategories()
-        LoadProducts()
+        LoadProducts('https://fakestoreapi.com/products')
       }
 
 
@@ -73,13 +88,22 @@
     <div class="container-fluid">
       <div class="row">
         <div class="col-2">
-             <select id="lstcategories" class="p-2 m-2">
+             <select id="lstcategories" class="p-2 m-2" onChange="changedCategories()">
 
              </select>
         </div>
-        <div class="col-9 overflow-auto d-flex flex-wrap" id="lstproducts">
+        <div class="col-10 overflow-auto d-flex flex-wrap" id="lstproducts">
             
         </div>
+        <div class="col-2">
+          
+            <button onclick="cartClick()"> 
+            <span class="bi bi-cart3"></span>
+             [<span id="cartcount"></span>]
+             Cart Items
+          </button>
+        </div>
+          
       </div>
     </div>
 </body>
