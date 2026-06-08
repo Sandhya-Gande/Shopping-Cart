@@ -55,7 +55,7 @@
                   </dl>
                 </div>
                 <div class='card-footer'>
-                  <button class='btn btn-danger w-100'><span class='bi bi-cart4'></span>Add To Cart</button>
+                  <button class='btn btn-danger w-100' onClick='addtocartClick(${product.id})'><span class='bi bi-cart4' ></span>Add To Cart</button>
                   </div>
             `
             document.getElementById('lstproducts').appendChild(div)
@@ -78,10 +78,49 @@
       function bodyload(){
         LoadCategories()
         LoadProducts('https://fakestoreapi.com/products')
+        Getcartcount()
       }
-
-
       
+     
+    var cartItems=[];
+    var count=0;
+function addtocartClick(id){
+   fetch(`https://fakestoreapi.com/products/${id}`)
+   .then(function(response){
+    return response.json()
+   })
+   .then(function(data){
+    cartItems.push(data);
+    alert('item added to cart')
+    Getcartcount()
+   })
+}
+
+function Getcartcount(){
+    document.getElementById('cartcount').innerHTML = cartItems.length;
+}
+    function cartClick(){
+      document.querySelector('tbody').innerHTML=''
+      for(var item of cartItems)
+{
+        var tr=document.createElement('tr')
+    var tdtitle=document.createElement('td')
+    var tdprice=document.createElement('td')
+    var tdphoto=document.createElement('td')
+    var img=document.createElement('img')
+    img.src=item.image;
+    img.width='100'
+    img.height='100'
+  tdphoto.appendChild(img)
+  tdtitle.innerHTML=item.title;
+  tdprice.innerHTML=item.price;
+  tr.appendChild(tdtitle)
+  tr.appendChild(tdprice)
+  tr.appendChild(tdphoto)
+  document.querySelector('tbody').appendChild(tr)
+
+}
+    }
     </script>
 </head>
 <body onload="bodyload()">
@@ -92,12 +131,12 @@
 
              </select>
         </div>
-        <div class="col-10 overflow-auto d-flex flex-wrap" id="lstproducts">
+        <div class="col-8 overflow-auto d-flex flex-wrap" id="lstproducts">
             
         </div>
         <div class="col-2">
           
-            <button onclick="cartClick()"> 
+            <button onclick="cartClick()" class="btn btn-danger w-100 mt-2" data-bs-target="#cart" data-bs-toggle="modal"> 
             <span class="bi bi-cart3"></span>
              [<span id="cartcount"></span>]
              Cart Items
@@ -105,6 +144,32 @@
         </div>
           
       </div>
+      <div class="modal fade" id="cart">
+            <div class="modal-dialog">
+           <div class="modal-content"> 
+             <div class="modal-header">
+               <h3>Your Cart Items</h3>
+             </div>
+             <div class="modal-body">
+             <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>title</th>
+                  <th>price</th>
+                  <th>photo</th>
+                </tr>
+              </thead>
+              <tbody>
+
+              </tbody>
+             </table>
+             </div>
+             <div class="modal-footer">
+             <button class="btn btn-success" data-bs-dismiss="modal">ok</button>
+             </div>
+           </div>
+            </div>
+          </div>
     </div>
 </body>
 </html>
