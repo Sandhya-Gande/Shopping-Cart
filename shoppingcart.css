@@ -1,0 +1,129 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+#header {
+    padding: 10px;
+}
+
+
+#lstcategories {
+    width: 100%;
+    background-color: rgb(211, 12, 12);
+    color: white;
+    border-radius: 5px;
+    text-align: center;
+    margin: 10px 0;
+    padding: 8px;
+}
+
+
+#lstproducts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: hidden;
+    padding: 10px;
+}
+
+#lstproducts .card {
+    width: 250px;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+#lstproducts .card:hover {
+    transform: scale(1.02);
+}
+
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 10px;
+}
+
+
+.col-2 button {
+    width: 100%;
+}
+
+table img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+
+.modal-dialog {
+    margin: 20px auto;
+}
+
+
+@media (max-width: 576px) {
+
+    .row {
+        flex-direction: column;
+    }
+
+    .col-2,
+    .col-8 {
+        width: 100%;
+    }
+
+    #lstproducts {
+        justify-content: center;
+    }
+
+    #lstproducts .card {
+        width: 100%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+
+@media (min-width: 577px) and (max-width: 768px) {
+
+    .row {
+        flex-direction: column;
+    }
+
+    .col-2,
+    .col-8 {
+        width: 100%;
+    }
+
+    #lstproducts .card {
+        width: 45%;
+    }
+}
+
+
+@media (min-width: 769px) and (max-width: 992px) {
+
+    .row {
+        flex-direction: row;
+    }
+
+    #lstproducts .card {
+        width: 45%;
+    }
+}
+
+
+@media (min-width: 993px) {
+
+    #lstproducts .card {
+        width: 250px;
+    }
+}
